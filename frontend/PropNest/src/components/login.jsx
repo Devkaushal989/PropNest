@@ -3,6 +3,7 @@ import Brand from './Brand.jsx'
 import Button from './Button.jsx'
 import Input from './Input.jsx'
 import { loginUser } from '../services/auth.js'
+import '../auth-motion.css'
 
 export default function Login({ onModeChange, onBack, onComplete }) {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -36,7 +37,7 @@ export default function Login({ onModeChange, onBack, onComplete }) {
 }
 
 export function AuthLayout({ children, onBack }) {
-  return <div className="auth-page"><div className="auth-visual"><button className="back-public" onClick={onBack}>← Back to PropNest</button><Brand light /><div className="auth-visual-copy"><p className="eyebrow">A PLACE TO BEGIN</p><h1>Make yourself<br /><em>at home.</em></h1><p>Join a more considered way to rent, manage, and belong.</p></div><div className="auth-quote">“The whole rental journey finally feels human.”<small>— Neha, PropNest resident</small></div></div><div className="auth-panel"><div className="auth-mobile-brand"><Brand /></div><div className="auth-card">{children}</div></div></div>
+  return <div className="auth-page"><div className="auth-visual"><div className="auth-visual-image"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warm, sunlit living room" /></div><div className="auth-visual-wash" /><button className="back-public" onClick={onBack}>← Back to PropNest</button><Brand light /><div className="auth-visual-copy"><p className="eyebrow">A PLACE TO BEGIN</p><h1>Make yourself<br /><em>at home.</em></h1><p>Join a more considered way to rent, manage, and belong.</p></div><div className="auth-quote">“The whole rental journey finally feels human.”<small>— Neha, PropNest resident</small></div></div><div className="auth-panel"><div className="auth-mobile-brand"><Brand /></div><div className="auth-card">{children}</div></div></div>
 }
 
 export function AuthHeading({ eyebrow, title, description }) {

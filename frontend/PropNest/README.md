@@ -1,6 +1,26 @@
-# React + Vite
+# PropNest Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PropNest is a responsive MERN rental platform frontend with a public landing page, API-backed authentication, role-based dashboards, Cloudinary property photographs, and role-aware PropNest AI assistants.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Set `VITE_API_URL` to the backend API base URL when it is not `http://localhost:5000/api`. Set `VITE_SOCKET_URL` when Socket.IO is hosted on a different origin; locally it defaults to `http://localhost:5000`.
+
+## Implemented flows
+
+- Public landing page with discovery, trust, owner, and onboarding sections.
+- Login and signup with tenant/property-owner roles, inline validation, and API error states.
+- Protected router entry to tenant, property-owner, and admin workspaces.
+- Tenant property search, filters, approved listing details, rental requests, and AI assistant.
+- Owner listing CRUD, five-image Cloudinary upload, drag-and-drop selection, previews, and image deletion.
+- Admin property moderation, uploaded-photo inspection, user list, platform summaries, and AI assistant.
+
+Property images shown in authenticated discovery and moderation views come from the property record returned by the backend. The local fallback is used only when a record has no uploaded image.
 
 Currently, two official plugins are available:
 
