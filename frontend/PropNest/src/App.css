@@ -2274,6 +2274,7 @@ nav {
 .owner-notice, .owner-error { position: relative; border-radius: 8px; padding: 12px 40px 12px 14px; font-size: 13px; }
 .owner-notice { background: #dff3ec; color: #225e55; }
 .owner-error { background: #fde8e3; color: #9e4437; }
+.listing-review-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
 .owner-notice button, .owner-error button { position: absolute; right: 12px; top: 8px; border: 0; background: transparent; font-size: 18px; }
 .owner-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .owner-form-grid select, .owner-form-grid textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; padding: 12px; color: var(--ink); background: #fbfbf7; font: inherit; font-size: 13px; }
@@ -2326,6 +2327,11 @@ nav {
 .tenant-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 24px; }
 .tenant-search input, .tenant-search select, .admin-filter { min-width: 0; box-sizing: border-box; border: 1px solid var(--line); border-radius: 6px; background: #fbfbf7; padding: 11px; color: var(--ink); }
 .tenant-search button { border: 0; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+.tenant-search .tenant-clear-button { border: 1px solid var(--line); background: transparent; color: var(--muted); }
+.tenant-card-media { position: relative; }
+.tenant-card-media .card-image-button { display: block; }
+.tenant-save-button { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 23px; line-height: 1; box-shadow: 0 3px 12px #17252225; }
+.tenant-save-button.is-saved { color: #b94d58; }
 .request-list { display: grid; gap: 10px; }
 .request-list article { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 16px 18px; }
 .request-list article p, .request-list article span { color: var(--muted); font-size: 12px; }

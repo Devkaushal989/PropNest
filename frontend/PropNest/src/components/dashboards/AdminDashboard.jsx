@@ -21,6 +21,7 @@ export default function AdminDashboard({ user, onLogout }) {
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 })
   const [status, setStatus] = useState('')
   const [listingType, setListingType] = useState('')
+  const [propertyType, setPropertyType] = useState('')
   const [propertyPage, setPropertyPage] = useState(1)
   const [userRole, setUserRole] = useState('')
   const [userSearch, setUserSearch] = useState('')
@@ -38,7 +39,7 @@ export default function AdminDashboard({ user, onLogout }) {
     try {
       const [summaryData, propertyData, userData] = await Promise.all([
         getAdminSummary(user.accessToken),
-        getModerationProperties(user.accessToken, { status, listingType, page: propertyPage, limit: 20 }),
+        getModerationProperties(user.accessToken, { status, listingType, propertyType, page: propertyPage, limit: 20 }),
         getAdminUsers(user.accessToken, {
           role: userRole,
           search: userSearch,
@@ -57,7 +58,7 @@ export default function AdminDashboard({ user, onLogout }) {
     } finally {
       setLoading(false)
     }
-  }, [listingType, propertyPage, status, user.accessToken, userPage, userRole, userSearch])
+  }, [listingType, propertyPage, propertyType, status, user.accessToken, userPage, userRole, userSearch])
 
   useEffect(() => {
     const timer = window.setTimeout(() => { load() }, userSearch ? 250 : 0)
@@ -146,6 +147,9 @@ export default function AdminDashboard({ user, onLogout }) {
         <div className="role-section-heading">
           <div><p className="eyebrow">LISTING MANAGEMENT</p><h2>Property listings</h2></div>
           <div className="admin-filters">
+            <select className="admin-filter" value={propertyType} onChange={(event) => { setPropertyType(event.target.value); setPropertyPage(1) }} aria-label="Filter by property type">
+              <option value="">All property types</option><option>Apartment</option><option>House</option><option>Villa</option><option>Plot</option><option>Studio</option><option>Commercial</option>
+            </select>
             <select className="admin-filter" value={listingType} onChange={(event) => { setListingType(event.target.value); setPropertyPage(1) }} aria-label="Filter by listing type">
               <option value="">All listing types</option><option value="Rent">For rent</option><option value="Sale">For sale</option>
             </select>
@@ -158,7 +162,7 @@ export default function AdminDashboard({ user, onLogout }) {
           {properties.length ? properties.map((property) => <article key={property._id}>
             <img src={property.images?.[0]?.url || imageFallback} alt={property.title} />
             <div>
-              <p className="eyebrow">{property.listingType === 'Rent' ? 'FOR RENT' : 'FOR SALE'} · {property.status}</p>
+              <p className="eyebrow">{property.propertyType} · {property.listingType === 'Rent' ? 'FOR RENT' : 'FOR SALE'} · {property.status}</p>
               <h3>{property.title}</h3>
               <p>{property.location}</p>
               <strong>₹{Number(property.price).toLocaleString('en-IN')}{property.listingType === 'Rent' ? ' / month' : ''}</strong>
@@ -217,7 +221,7 @@ export default function AdminDashboard({ user, onLogout }) {
       <section className="property-details-modal" role="dialog" aria-modal="true" aria-labelledby="admin-property-title">
         <button className="modal-close" onClick={() => setPropertyDetails(null)} aria-label="Close details">×</button>
         <div className="details-gallery">{propertyDetails.images?.length ? propertyDetails.images.map((image) => <img key={image.publicId} src={image.url} alt={propertyDetails.title} />) : <img src={imageFallback} alt={propertyDetails.title} />}</div>
-        <p className="eyebrow">{propertyDetails.listingType === 'Rent' ? 'FOR RENT' : 'FOR SALE'} · {propertyDetails.status}</p>
+        <p className="eyebrow">{propertyDetails.propertyType} · {propertyDetails.listingType === 'Rent' ? 'FOR RENT' : 'FOR SALE'} · {propertyDetails.status}</p>
         <h2 id="admin-property-title">{propertyDetails.title}</h2>
         <strong>₹{Number(propertyDetails.price).toLocaleString('en-IN')}{propertyDetails.listingType === 'Rent' ? ' / month' : ''}</strong>
         <p>{propertyDetails.location} · {propertyDetails.address}</p>

@@ -6,7 +6,7 @@ import AIAssistant from './AIAssistant.jsx'
 import { createProperty, deleteProperty, deletePropertyImage, getDashboard, getProperties, updateProperty } from '../../services/properties.js'
 import { getOwnerRequests, updateOwnerRequest } from '../../services/rental.js'
 
-const emptyForm = { title: '', description: '', propertyType: 'Apartment', listingType: 'Rent', price: '', location: '', address: '', bedrooms: '', bathrooms: '', area: '', amenities: '', furnishing: 'Unfurnished', status: 'pending' }
+const emptyForm = { title: '', description: '', propertyType: 'Apartment', listingType: 'Rent', price: '', location: '', address: '', bedrooms: '', bathrooms: '', area: '', amenities: '', furnishing: 'Unfurnished' }
 
 export default function OwnerDashboard({ user, onLogout }) {
   const [view, setView] = useState('dashboard')
@@ -57,7 +57,7 @@ export default function OwnerDashboard({ user, onLogout }) {
       listingType: property.listingType, price: property.price, location: property.location,
       address: property.address, bedrooms: property.bedrooms, bathrooms: property.bathrooms,
       area: property.area, amenities: (property.amenities || []).join(', '),
-      furnishing: property.furnishing || 'Unfurnished', status: property.status,
+      furnishing: property.furnishing || 'Unfurnished',
     })
     setFiles([])
     setPreviews([])
@@ -148,6 +148,7 @@ export default function OwnerDashboard({ user, onLogout }) {
       {view === 'properties' && <section className="role-section"><div className="role-section-heading"><div><p className="eyebrow">YOUR LISTINGS</p><h2>My Properties</h2></div><button className="text-button" onClick={openCreate}>Add property <span>＋</span></button></div><OwnerPropertyGrid properties={properties} onDetails={setDetails} onEdit={openEdit} onDelete={setDeleteTarget} /></section>}
       {view === 'requests' && <section className="role-section"><div className="role-section-heading"><div><p className="eyebrow">TENANT ACTIVITY</p><h2>Rental requests</h2></div></div><div className="request-list">{requests.length ? requests.map((request) => <article key={request._id}><div><strong>{request.property?.title || 'Property'}</strong><p>{request.tenant?.name} • {request.tenant?.email}</p><span>{request.message || 'No message supplied'}</span></div><div className="request-actions"><b>{request.status}</b><button onClick={() => respondToRequest(request, 'accepted')}>Accept</button><button onClick={() => respondToRequest(request, 'rejected')}>Reject</button></div></article>) : <div className="role-empty"><h3>No rental requests</h3></div>}</div></section>}
       {view === 'create' && <section className="role-section add-home-section"><div className="role-section-heading"><div><p className="eyebrow">{editing ? 'EDIT LISTING' : 'CREATE A LISTING'}</p><h2>{editing ? 'Update property' : 'Share a property'}</h2></div></div>
+        <p className="listing-review-note">New listings—and updates to rejected listings—need admin review. Tenants only see listings approved as Active.</p>
         <form className="owner-form" onSubmit={submit}>
           <div className="owner-form-grid">
             <label>Property title<input required minLength="3" maxLength="120" value={form.title} onChange={change('title')} /></label>
@@ -160,7 +161,6 @@ export default function OwnerDashboard({ user, onLogout }) {
             <label>Bathrooms<input required type="number" min="0" value={form.bathrooms} onChange={change('bathrooms')} /></label>
             <label>Area (sq ft)<input required type="number" min="1" value={form.area} onChange={change('area')} /></label>
             <label>Furnishing<select value={form.furnishing} onChange={change('furnishing')}><option>Furnished</option><option>Semi-Furnished</option><option>Unfurnished</option></select></label>
-            <label>Status<select value={form.status} onChange={change('status')}><option value="pending">Pending</option><option value="active">Active</option><option value="rented">Rented</option><option value="sold">Sold</option></select></label>
             <label className="owner-full">Amenities<input value={form.amenities} onChange={change('amenities')} placeholder="Parking, Gym, Balcony" /></label>
             <label className="owner-full">Description<textarea required minLength="10" maxLength="5000" value={form.description} onChange={change('description')} /></label>
             <label className="owner-full image-drop" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); addFiles(event.dataTransfer.files) }}>Property images (maximum 5)<span>Drop images here or choose files</span><small>JPG, PNG, WebP · up to 5 MB each</small><input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={selectFiles} /></label>

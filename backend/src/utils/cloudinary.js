@@ -24,6 +24,7 @@ function uploadImage(file) {
 }
 
 function deleteImage(publicId) {
+  if (publicId.startsWith('local-demo:')) return Promise.resolve({ result: 'local asset retained' })
   return cloudinary.uploader.destroy(publicId, { resource_type: 'image' })
 }
 

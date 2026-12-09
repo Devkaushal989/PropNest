@@ -73,6 +73,7 @@ async function listPropertiesForModeration(req, res, next) {
     const filter = {}
     if (['active', 'rented', 'sold', 'pending', 'rejected'].includes(req.query.status)) filter.status = req.query.status
     if (['Rent', 'Sale'].includes(req.query.listingType)) filter.listingType = req.query.listingType
+    if (['Apartment', 'House', 'Villa', 'Plot', 'Studio', 'Commercial'].includes(req.query.propertyType)) filter.propertyType = req.query.propertyType
     const [properties, total] = await Promise.all([
       Property.find(filter).populate('owner', 'name email role').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       Property.countDocuments(filter),
