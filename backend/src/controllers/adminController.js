@@ -5,21 +5,24 @@ const { emitUserNotification } = require('../socket')
 
 async function getAdminSummary(req, res, next) {
   try {
-    const [users, tenants, owners, propertyCounts, pending, active, rejected, rentalCounts] = await Promise.all([
+    const [users, tenants, owners, propertyCounts, rentListings, saleListings, pending, active, rejected, rentalCounts] = await Promise.all([
       User.countDocuments(),
       User.countDocuments({ role: 'Tenant' }),
       User.countDocuments({ role: 'Property Owner' }),
       Property.countDocuments(),
+      Property.countDocuments({ listingType: 'Rent', status: 'active' }),
+      Property.countDocuments({ listingType: 'Sale', status: 'active' }),
       Property.countDocuments({ status: 'pending' }),
       Property.countDocuments({ status: 'active' }),
       Property.countDocuments({ status: 'rejected' }),
       RentalRequest.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
     ])
     const rentals = rentalCounts.reduce((result, item) => ({ ...result, [item._id]: item.count }), {})
+    const rentalRequests = Object.values(rentals).reduce((total, count) => total + count, 0)
     res.status(200).json({
       success: true,
       data: {
-        summary: { users, tenants, owners, properties: propertyCounts, pending, active, rejected },
+        summary: { users, tenants, owners, properties: propertyCounts, rentListings, saleListings, pending, active, rejected, rentalRequests },
         rentals,
       },
     })
@@ -29,13 +32,16 @@ async function getAdminSummary(req, res, next) {
 async function listUsers(req, res, next) {
   try {
     const page = Math.max(1, Number(req.query.page) || 1)
-    const limit = Math.min(50, Number(req.query.limit) || 20)
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20))
     const filter = {}
-    if (req.query.role) filter.role = req.query.role
-    if (req.query.search) filter.$or = [
-      { name: { $regex: req.query.search.slice(0, 100), $options: 'i' } },
-      { email: { $regex: req.query.search.slice(0, 100), $options: 'i' } },
-    ]
+    if (['Tenant', 'Property Owner', 'Admin'].includes(req.query.role)) filter.role = req.query.role
+    if (req.query.search) {
+      const search = String(req.query.search).slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      filter.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { email: { $regex: search, $options: 'i' } },
+      ]
+    }
     const [users, total] = await Promise.all([
       User.find(filter).select('-password').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       User.countDocuments(filter),
@@ -46,11 +52,15 @@ async function listUsers(req, res, next) {
 
 async function updateUserRole(req, res, next) {
   try {
-    if (!['Tenant', 'Property Owner', 'Admin'].includes(req.body.role)) {
+    if (!['Tenant', 'Property Owner'].includes(req.body.role)) {
       return res.status(400).json({ success: false, message: 'Invalid role' })
     }
     if (req.params.id === req.user.id) return res.status(400).json({ success: false, message: 'You cannot change your own role' })
-    const user = await User.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true, runValidators: true }).select('-password')
+    const user = await User.findOneAndUpdate(
+      { _id: req.params.id, role: { $in: ['Tenant', 'Property Owner'] } },
+      { role: req.body.role },
+      { new: true, runValidators: true },
+    ).select('-password')
     if (!user) return res.status(404).json({ success: false, message: 'User not found' })
     res.status(200).json({ success: true, message: 'User role updated', data: { user } })
   } catch (error) { next(error) }
@@ -59,9 +69,10 @@ async function updateUserRole(req, res, next) {
 async function listPropertiesForModeration(req, res, next) {
   try {
     const page = Math.max(1, Number(req.query.page) || 1)
-    const limit = Math.min(50, Number(req.query.limit) || 20)
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20))
     const filter = {}
-    if (req.query.status) filter.status = req.query.status
+    if (['active', 'rented', 'sold', 'pending', 'rejected'].includes(req.query.status)) filter.status = req.query.status
+    if (['Rent', 'Sale'].includes(req.query.listingType)) filter.listingType = req.query.listingType
     const [properties, total] = await Promise.all([
       Property.find(filter).populate('owner', 'name email role').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       Property.countDocuments(filter),

@@ -17,6 +17,12 @@ export function getAdminUsers(accessToken, params = {}) {
   const query = new URLSearchParams(params)
   return adminRequest(`/admin/users${query.toString() ? `?${query}` : ''}`, accessToken)
 }
+export function updateAdminUserRole(accessToken, id, role) {
+  return adminRequest(`/admin/users/${id}/role`, accessToken, {
+    method: 'PATCH',
+    body: JSON.stringify({ role }),
+  })
+}
 export function getModerationProperties(accessToken, params = {}) {
   const query = new URLSearchParams(params)
   return adminRequest(`/admin/properties${query.toString() ? `?${query}` : ''}`, accessToken)

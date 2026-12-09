@@ -2343,6 +2343,22 @@ nav {
 .admin-user-list article { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
 .admin-user-list p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .admin-user-list span { color: var(--teal-deep); font-size: 12px; font-weight: 700; }
+.admin-summary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.admin-filters, .admin-user-filters, .admin-account-actions, .admin-pagination { display: flex; align-items: center; gap: 10px; }
+.admin-user-filters { margin-bottom: 16px; }
+.admin-user-filters input { flex: 1; min-width: 180px; border: 1px solid var(--line); border-radius: 6px; background: #fbfbf7; padding: 11px; color: var(--ink); }
+.admin-account-info { min-width: 0; overflow-wrap: anywhere; }
+.admin-account-info small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.admin-account-actions { justify-content: flex-end; flex-wrap: wrap; }
+.admin-account-actions .text-button { padding: 0; }
+.admin-account-actions .admin-filter { max-width: 160px; }
+.admin-property-list article strong { display: block; margin: 10px 0; font-size: 14px; }
+.admin-pagination { justify-content: center; margin-top: 20px; color: var(--muted); font-size: 12px; }
+.admin-pagination button { border: 1px solid var(--line); border-radius: 5px; background: #fff; padding: 8px 12px; color: var(--ink); cursor: pointer; }
+.admin-pagination button:disabled { opacity: .5; cursor: not-allowed; }
+.admin-user-details dl { display: grid; grid-template-columns: 130px 1fr; gap: 12px; margin: 24px 0 4px; font-size: 13px; overflow-wrap: anywhere; }
+.admin-user-details dt { color: var(--muted); }
+.admin-user-details dd { margin: 0; font-weight: 700; }
 .ai-quick-actions { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .ai-quick-actions button { flex: 0 0 auto; border: 1px solid var(--line); background: #fbfbf7; border-radius: 99px; padding: 6px 9px; font-size: 10px; }
 .image-previews>div { position: relative; }
@@ -2364,6 +2380,13 @@ nav {
     .admin-property-list article { grid-template-columns: 1fr; }
     .admin-property-list article img { width: 100%; height: 180px; min-height: 0; }
     .admin-user-list { grid-template-columns: 1fr; }
+    .admin-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-filters { align-items: stretch; flex-direction: column; }
+    .admin-user-filters { align-items: stretch; flex-direction: column; }
+    .admin-account-actions { justify-content: flex-start; margin-top: 10px; }
+    .admin-user-list article { align-items: flex-start; flex-direction: column; }
+    .admin-user-details dl { grid-template-columns: 1fr; gap: 5px; }
+    .admin-user-details dd { margin-bottom: 10px; }
 }
 
 /* Shared product motion system */

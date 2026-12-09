@@ -9,7 +9,7 @@ router.use(authenticate, authorizeRoles('Admin'))
 
 router.get('/summary', getAdminSummary)
 router.get('/users', listUsers)
-router.patch('/users/:id/role', [body('role').isIn(['Tenant', 'Property Owner', 'Admin']), validateRequest], updateUserRole)
+router.patch('/users/:id/role', [body('role').isIn(['Tenant', 'Property Owner']), validateRequest], updateUserRole)
 router.get('/properties', listPropertiesForModeration)
 router.patch('/properties/:id/moderate', [
   body('status').isIn(['active', 'rejected', 'pending']),

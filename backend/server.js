@@ -3,6 +3,7 @@ const http = require('http')
 const cors = require('cors')
 const { connectDatabase } = require('./src/config/database')
 const { env } = require('./src/config/env')
+const { ensureAdminAccount } = require('./src/utils/ensureAdminAccount')
 const authRoutes = require('./src/routes/authRoutes')
 const propertyRoutes = require('./src/routes/propertyRoutes')
 const aiRoutes = require('./src/routes/aiRoutes')
@@ -34,6 +35,7 @@ app.use(errorHandler)
 
 async function startServer() {
 	await connectDatabase()
+	await ensureAdminAccount()
 	server.listen(env.port, () => {
 		console.log(`PropNest API listening on port ${env.port}`)
 	})
